@@ -1,4 +1,4 @@
-// swift-tools-version:5.4
+// swift-tools-version:5.7
 /*
  * Copyright 2017, gRPC Authors All rights reserved.
  *
@@ -55,7 +55,6 @@ let packageDependencies: [Package.Dependency] = [
     from: "1.4.0"
   ),
   .package(
-    name: "SwiftProtobuf",
     url: "https://github.com/apple/swift-protobuf.git",
     from: "1.19.0"
   ),
@@ -117,10 +116,10 @@ extension Target.Dependency {
     package: "swift-nio-transport-services"
   )
   static let logging: Self = .product(name: "Logging", package: "swift-log")
-  static let protobuf: Self = .product(name: "SwiftProtobuf", package: "SwiftProtobuf")
+  static let protobuf: Self = .product(name: "SwiftProtobuf", package: "swift-protobuf", moduleAliases: ["SwiftProtobuf": "SwiftProtobufSP"])
   static let protobufPluginLibrary: Self = .product(
     name: "SwiftProtobufPluginLibrary",
-    package: "SwiftProtobuf"
+    package: "swift-protobuf"
   )
 }
 
